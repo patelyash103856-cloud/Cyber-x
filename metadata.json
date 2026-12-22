@@ -1,0 +1,6 @@
+{
+  "name": "CYBER X",
+  "description": "Know the Threat. Protect Your Digital World. Futuristic cybercrime awareness, digital safety, privacy, and cyber rights learning app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

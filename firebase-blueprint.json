@@ -1,0 +1,167 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and learning progress summary.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "preferredLang": {
+          "type": "string",
+          "enum": ["en", "hi"],
+          "description": "Selected app language code."
+        },
+        "totalScore": {
+          "type": "integer",
+          "description": "Cumulative quiz score across stages."
+        },
+        "questsCompleted": {
+          "type": "integer",
+          "description": "Number of completed Cyber Quest stages."
+        },
+        "privacyScore": {
+          "type": "integer",
+          "description": "Privacy Fortress checklist readiness percentage (0-100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "displayName", "preferredLang", "totalScore", "questsCompleted", "privacyScore", "createdAt", "updatedAt"]
+    },
+    "QuestProgress": {
+      "title": "QuestProgress",
+      "description": "Best score and attempts for a specific Cyber Quest stage.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "level": {
+          "type": "string",
+          "enum": ["BASIC", "MODERATE", "ADVANCED"],
+          "description": "Difficulty level."
+        },
+        "stage": {
+          "type": "integer",
+          "description": "Stage number (1 to 3)."
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Best score achieved out of 3."
+        },
+        "attempts": {
+          "type": "integer",
+          "description": "Total stage attempts."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of first completion."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update."
+        }
+      },
+      "required": ["userId", "level", "stage", "bestScore", "attempts", "createdAt", "updatedAt"]
+    },
+    "FeedbackEntry": {
+      "title": "FeedbackEntry",
+      "description": "User rating and optional feedback comment submitted from the Feedback screen.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Author Firebase Auth UID."
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Star rating from 1 to 5."
+        },
+        "message": {
+          "type": "string",
+          "description": "Optional user feedback text (0-1000 chars)."
+        },
+        "appVersion": {
+          "type": "string",
+          "description": "Client app version string."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of submission."
+        }
+      },
+      "required": ["userId", "rating", "appVersion", "createdAt"]
+    },
+    "CyberNotification": {
+      "title": "CyberNotification",
+      "description": "User-scoped cyber safety alert or milestone notification.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short notification title."
+        },
+        "body": {
+          "type": "string",
+          "description": "Notification message body."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["ADVISORY", "QUIZ", "TIP", "SYSTEM"],
+          "description": "Notification category tag."
+        },
+        "read": {
+          "type": "boolean",
+          "description": "Whether the notification has been read."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        }
+      },
+      "required": ["userId", "title", "body", "category", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user profile and learning progress summary."
+    },
+    "/users/{userId}/questProgress/{stageKey}": {
+      "schema": { "$ref": "#/entities/QuestProgress" },
+      "description": "Per-user Cyber Quest stage best scores."
+    },
+    "/users/{userId}/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/FeedbackEntry" },
+      "description": "Per-user submitted app feedback entries."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/CyberNotification" },
+      "description": "Per-user safety notifications and quiz milestones."
+    }
+  }
+}
